@@ -1,0 +1,7 @@
+[workspace]
+members = ["neuronify", "neuronify-core", "neuronify-engine"]
+resolver = "2"
+
+[profile.optimized-dev]
+inherits = "dev"
+opt-level = 1
