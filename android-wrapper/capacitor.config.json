@@ -1,11 +1,6 @@
 {
   "appId": "org.dragly.neuronify",
   "appName": "Neuronify",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  },
-  "android": {
-    "allowMixedContent": false
-  }
+  "webDir": "../dist",
+  "bundledWebRuntime": false
 }

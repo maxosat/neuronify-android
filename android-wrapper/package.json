@@ -2,10 +2,7 @@
   "name": "neuronify-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Android WebView wrapper for Neuronify",
-  "scripts": {
-    "android:sync": "cap sync android"
-  },
+  "description": "Android wrapper for Neuronify",
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"

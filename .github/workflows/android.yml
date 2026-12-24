@@ -1,16 +1,8 @@
 name: Build Android APK
-
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - "neuronify/**"
-      - "neuronify-core/**"
-      - "neuronify-engine/**"
-      - "android-wrapper/**"
-      - ".github/workflows/android.yml"
-      - "Cargo.toml"
-      - "Cargo.lock"
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,43 +12,30 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Install Rust and WebAssembly target
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache Rust
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install Trunk and wasm-bindgen
-        run: |
-          cargo install --locked trunk@0.21.14
-          version=$(awk '/^name = "wasm-bindgen"$/{getline; sub(/version = "/, ""); sub(/".*/, ""); print; exit}' Cargo.lock)
-          cargo install --locked wasm-bindgen-cli --version "$version"
-
-      - name: Build Neuronify WebAssembly app
-        working-directory: neuronify
-        run: trunk build --release --features vetted-examples --public-url ./ --dist ../android-wrapper/www
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: android-wrapper/package.json
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - name: Install Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: 21
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
 
-      - name: Install Capacitor dependencies
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build Neuronify WebAssembly app
+        uses: ./.github/actions/build-web
+        with:
+          dist: dist
+
+      - name: Install Capacitor and generate Android project
         working-directory: android-wrapper
         run: |
           npm install
@@ -65,7 +44,9 @@ jobs:
 
       - name: Build debug APK
         working-directory: android-wrapper/android
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -73,4 +54,3 @@ jobs:
           name: neuronify-android-debug-apk
           path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
