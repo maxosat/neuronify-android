@@ -1,6 +1,0 @@
-{
-  "appId": "org.dragly.neuronify",
-  "appName": "Neuronify",
-  "webDir": "../dist",
-  "bundledWebRuntime": false
-}
