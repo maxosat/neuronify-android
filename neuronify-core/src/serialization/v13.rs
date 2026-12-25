@@ -1,0 +1,65 @@
+use super::v15::LeakyNeuron;
+use super::v16::VisualInput;
+use super::v19::{
+    AdaptationCurrent, AlternatingCurrent, Annotation, BurstCurrent, Cable, CableState,
+    Compartment, ConductanceSynapse, Connection, CurrentClamp, CurrentSynapse, Deletable, Dendrite,
+    GeneratorDynamics, ImmediateFireSynapse, Label, LeakCurrent, Link, Loudspeaker, Membrane,
+    MeterSize, Myelin, NeuronDisplay, NeuronType, NodeState, NoteSize, PoissonGenerator, Position,
+    Preparation, Randomness, RatePlot, RateSeries, RegularSpikeGenerator, Selectable,
+    SpatialDynamics, SpikeDetector, SpikeTrain, StaticConnectionSource, SynapseState, Temperature,
+    TouchSensor, VoltageSeries, Voltmeter, VoltmeterRange,
+};
+use hecs::{ComponentError, World};
+
+schema!(
+    Position,
+    LeakyNeuron,
+    NodeState,
+    LeakCurrent,
+    AdaptationCurrent,
+    CurrentClamp,
+    CurrentSynapse,
+    ImmediateFireSynapse,
+    TouchSensor,
+    GeneratorDynamics,
+    RegularSpikeGenerator,
+    PoissonGenerator,
+    MeterSize,
+    Annotation,
+    NoteSize,
+    StaticConnectionSource,
+    Deletable,
+    Selectable,
+    Voltmeter,
+    VoltageSeries,
+    Connection,
+    Compartment,
+    SpatialDynamics,
+    NeuronType,
+    Dendrite,
+    BurstCurrent,
+    Link,
+    NeuronDisplay,
+    VoltmeterRange,
+    Label,
+    AlternatingCurrent,
+    SpikeDetector,
+    SpikeTrain,
+    RatePlot,
+    RateSeries,
+    Loudspeaker,
+    VisualInput,
+    Myelin,
+    Cable,
+    Membrane,
+    CableState,
+    ConductanceSynapse,
+    SynapseState,
+    Temperature,
+    Randomness,
+    Preparation,
+);
+
+pub fn upgrade_from_v12(_world: &mut World) -> Result<(), ComponentError> {
+    Ok(())
+}

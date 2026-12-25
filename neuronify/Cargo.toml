@@ -1,0 +1,14 @@
+[package]
+name = "neuronify"
+version = "2.1.0-dev"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[features]
+vetted-examples = ["neuronify-core/vetted-examples"]
+
+[dependencies]
+neuronify-core = { path = "../neuronify-core" }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1", default-features = false }
