@@ -480,6 +480,16 @@ impl Engine {
         }
     }
 
+    /// The cell body of the tree that `entity` belongs to.
+    pub fn soma_of(&self, entity: Entity) -> Option<Entity> {
+        let tree = self.place(entity)?.tree;
+        self.places
+            .iter()
+            .flatten()
+            .find(|place| place.tree == tree && place.soma.is_some())
+            .map(|place| place.entity)
+    }
+
     pub fn voltage(&self, entity: Entity) -> Option<Millivolts> {
         self.place(entity)
             .map(|place| self.network.voltage(place.site()))

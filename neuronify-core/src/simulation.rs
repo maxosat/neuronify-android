@@ -1,5 +1,6 @@
 pub mod engine;
 pub mod firing_rate;
+pub mod learning;
 pub mod mammal;
 pub mod model;
 pub mod script;
@@ -38,6 +39,7 @@ pub fn step_simulation(
     script::run(world, engine, steps);
     *time = engine.time();
     engine.reflect(world);
+    learning::learn(world, engine);
     update_firing_rates(world, engine.spikes(), duration, *time);
     let probes = engine.samples();
     measurement::record(world, engine.spikes(), &probes, *time, duration);
